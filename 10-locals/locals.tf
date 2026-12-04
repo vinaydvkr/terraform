@@ -6,7 +6,10 @@ locals {
         environment = var.environment
         terraform = "true"
     }
-    ec2_tags = {
-        Name = local.Name
+    ec2_tags = merge(
+    local.common_tags,
+    {
+      Name = "${local.Name}-locals-demo"
     }
+  )
 }

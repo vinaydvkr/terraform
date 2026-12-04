@@ -1,7 +1,8 @@
 resource "aws_instance" "locals-demo" {
   instance_type = var.instance_type
   ami = var.ami_id
-  vpc_security_group_ids = [aws_security_group.locals-demo.id]
+  #vpc_security_group_ids = [aws_security_group.locals-demo.id]
+  vpc_security_group_ids = [aws_security_group.locals_demo.id]
 
   tags = {
     Name = var.ec2_tags.Name

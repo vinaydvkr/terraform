@@ -28,11 +28,11 @@ variable "ec2_tags" {
 }
 
 variable "project" {
-    default = roboshop
+    default = "roboshop"
 }
 
 variable "environment"{
-    default = dev
+    default = "dev"
 }
 
 variable "instance_type_number" {
