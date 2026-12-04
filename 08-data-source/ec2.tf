@@ -1,15 +1,15 @@
-resource "aws_instance" "mongodb" {
+resource "aws_instance" "data_source" {
   instance_type = var.instance_type
   ami = var.ami_id
-  vpc_security_group_ids = [aws_security_group.mongodb.id]
+  vpc_security_group_ids = [aws_security_group.data_source.id]
 
   tags = {
     Name = var.ec2_tags.Name
   }
 } 
 
-resource "aws_security_group" "mongodb" {
-  name        = "mongodb"
+resource "aws_security_group" "data_source" {
+  name        = "roboshop-data-source-demo"
   description = "Allow TLS inbound traffic and all outbound traffic"
 
   ingress {
@@ -27,6 +27,6 @@ resource "aws_security_group" "mongodb" {
   }
 
   tags = {
-    Name = "roboshop-mongodb"
+    Name = "roboshop-data-source-demo"
   }
 }

@@ -1,6 +1,6 @@
-data "aws_ami" "devopsonline" {
+/* data "aws_ami" "devopsonline" {
   most_recent      = true
-  owners           = ["ami-0055977a6e828a4f4"]
+  owners           = ["973714476881"]
 
   filter {
     name   = "name"
@@ -9,11 +9,34 @@ data "aws_ami" "devopsonline" {
 
   filter {
     name   = "root-device-type"
-    values = ["EBS"]
+    values = ["ebs"]
   }
 
   filter {
     name   = "virtualization-type"
     values = ["hvm"]
   }
+} */
+
+
+data "aws_ami" "joindevops" {
+    most_recent = true
+    owners      = ["973714476881"]
+
+    filter {
+        name   = "name"
+        values = ["Redhat-9-DevOps-Practice"]
+    }
+
+    filter {
+        name   = "virtualization-type"
+        values = ["hvm"]
+    }
+  
 }
+
+output "ami_id" {
+  value       = data.aws_ami.joindevops.id
+}
+
+
